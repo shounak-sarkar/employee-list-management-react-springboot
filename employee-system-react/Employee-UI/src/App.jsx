@@ -1,31 +1,32 @@
-import React from 'react'
-import Header from './components/Header';
-import Navbar from './components/Navbar';
-import UpdateEmployee from './components/UpdateEmployee';
-import Footer from './components/Footer';
-import AddEmployee from './components/AddEmployee';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import Login from './components/Login';
+import Register from './components/Register';
 import EmployeeList from './components/EmployeeList';
-import { BrowserRouter, Routes , Route } from 'react-router-dom';
+import AddEmployee from './components/AddEmployee';
+import UpdateEmployee from './components/UpdateEmployee';
+import AuthService from './services/AuthService';
+import Header from './components/Header';
+import Footer from './components/Footer';
 
-
+const PrivateRoute = ({ children }) => {
+    const user = AuthService.getCurrentUser();
+    return user ? children : <Navigate to="/login" />;
+};
 
 function App() {
   return (
-    // <> stands for fragments
-    <>
     <BrowserRouter>
-    <Header />
-    <Navbar username="Shaun" />
-    <Routes>
-      <Route index element={<EmployeeList />} />
-      <Route path="/" element={<EmployeeList />} /> 
-      <Route path="/employeeList" element={<EmployeeList />} />
-      <Route path="/addEmployee" element={<AddEmployee />} />
-      <Route path="/editEmployee/:id" element={<UpdateEmployee />} />
-    </Routes>
+      <Header />
+      <Routes>
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/employeeList" element={<PrivateRoute><EmployeeList /></PrivateRoute>} />
+        <Route path="/addEmployee" element={<PrivateRoute><AddEmployee /></PrivateRoute>} />
+        <Route path="/editEmployee/:id" element={<PrivateRoute><UpdateEmployee /></PrivateRoute>} />
+        <Route path="*" element={<Navigate to="/employeeList" />} />
+      </Routes>
     </BrowserRouter>
-    </>
-  )
+  );
 }
 
-export default App
+export default App;

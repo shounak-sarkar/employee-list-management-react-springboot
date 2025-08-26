@@ -14,7 +14,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/vi/")
-@CrossOrigin(origins = "http://localhost:5173/")
+@CrossOrigin
 public class EmployeeController {
     @Autowired
     private EmployeeService employeeService;
